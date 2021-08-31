@@ -25,7 +25,7 @@ public interface ICalculator : IVariablesCollection
 Add a new binary operator or overwrite an existing operator implementation.
   
 ```csharp  
-public virtual void AddOperator(string operatorName, Func<Double, Double, Double> operation, Precedence? precedence = null);  
+void AddOperator(string operatorName, Func<Double, Double, Double> operation, Precedence? precedence = null);  
 ```  
 **Parameters**  
   
@@ -40,7 +40,7 @@ public virtual void AddOperator(string operatorName, Func<Double, Double, Double
 Add a new unary operator or overwrite an existing operator implementation. [Precedence](Precedence) is always [Precedence.Prefix](Precedence#prefix).  
 
 ```csharp  
-public virtual void AddOperator(string operatorName, Func<Double, Double> operation);  
+void AddOperator(string operatorName, Func<Double, Double> operation);  
 ```  
 **Parameters**  
   
@@ -53,7 +53,7 @@ public virtual void AddOperator(string operatorName, Func<Double, Double> operat
 Creates an operation that can be evaluated later.  
   
 ```csharp  
-public virtual OperationInfo CreateOperation(string expression);  
+OperationInfo CreateOperation(string expression);  
 ```  
 **Parameters**  
   
@@ -68,7 +68,7 @@ public virtual OperationInfo CreateOperation(string expression);
 Evaluates a cached mathematical expression.  
   
 ```csharp  
-public virtual double Evaluate(OperationInfo operation);  
+double Evaluate(OperationInfo operation);  
 ```  
 **Parameters**  
   
@@ -80,10 +80,10 @@ public virtual double Evaluate(OperationInfo operation);
   
 ### Evaluate(String)  
   
-Evaluates a math expression which can contain variables and returns a double.  
+Evaluates a math expression that can contain variables and returns a double.  
   
 ```csharp  
-public virtual double Evaluate(string expression);  
+double Evaluate(string expression);  
 ```  
 **Parameters**  
   
