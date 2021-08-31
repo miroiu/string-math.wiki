@@ -42,7 +42,7 @@ public Calculator(IMathContext context, IVariablesCollection variables = null);
   
 ## Methods  
   
-### AddOperator(String, Func<double, double, double>, Precedence?)  
+### AddOperator(String, Func<Double, Double, Double>, Precedence?)  
   
 Add a new binary operator or overwrite an existing operator implementation.
   
@@ -53,11 +53,11 @@ public void AddOperator(string operatorName, Func<double, double, double> operat
   
 `operatorName` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The operator's string representation.  
   
-`operation` [Func<double, double, double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): The operation to execute for this operator.  
+`operation` [Func<Double, Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): The operation to execute for this operator.  
   
 `precedence` [Precedence?](Precedence): [Precedence.UserDefined](Precedence#userdefined) precedence by default.
   
-### AddOperator(String, Func<double, double>)  
+### AddOperator(String, Func<Double, Double>)  
   
 Add a new unary operator or overwrite an existing operator implementation. [Precedence](Precedence) is always [Precedence.Prefix](Precedence#prefix).  
 
@@ -68,7 +68,7 @@ public void AddOperator(string operatorName, Func<double, double> operation);
   
 `operatorName` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The operator's string representation.  
   
-`operation` [Func<double, double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): The operation to execute for this operator.  
+`operation` [Func<Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): The operation to execute for this operator.  
   
 ### CreateOperation(String)  
   
