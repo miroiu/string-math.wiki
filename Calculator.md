@@ -18,7 +18,7 @@ public sealed class Calculator : VariablesCollection, ICalculator
   
 ### Calculator(IVariablesCollection)  
   
-Create an instance of a [Calculator](Calculator) which has it's own operators and variables.  
+Create an instance of a [Calculator](Calculator) which has its own operators and variables.  
   
 ```csharp  
 public Calculator(IVariablesCollection variables = null);  
@@ -29,7 +29,7 @@ public Calculator(IVariablesCollection variables = null);
   
 ### Calculator(IMathContext, IVariablesCollection)  
   
-Create an instance of a [Calculator](Calculator) which has it's own operators and variables.  
+Create an instance of a [Calculator](Calculator) which has its own operators and variables.  
 
 ```csharp  
 public Calculator(IMathContext context, IVariablesCollection variables = null);  
@@ -42,40 +42,40 @@ public Calculator(IMathContext context, IVariablesCollection variables = null);
   
 ## Methods  
   
-### AddOperator(String, Func<Double, Double, Double>, Precedence?)  
+### AddOperator(String, Func<double, double, double>, Precedence?)  
   
 Add a new binary operator or overwrite an existing operator implementation.
   
 ```csharp  
-public virtual void AddOperator(string operatorName, Func<Double, Double, Double> operation, Precedence? precedence = null);  
+public void AddOperator(string operatorName, Func<double, double, double> operation, Precedence? precedence = null);  
 ```  
 **Parameters**  
   
 `operatorName` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The operator's string representation.  
   
-`operation` [Func<Double, Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): The operation to execute for this operator.  
+`operation` [Func<double, double, double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): The operation to execute for this operator.  
   
 `precedence` [Precedence?](Precedence): [Precedence.UserDefined](Precedence#userdefined) precedence by default.
   
-### AddOperator(String, Func<Double, Double>)  
+### AddOperator(String, Func<double, double>)  
   
 Add a new unary operator or overwrite an existing operator implementation. [Precedence](Precedence) is always [Precedence.Prefix](Precedence#prefix).  
 
 ```csharp  
-public virtual void AddOperator(string operatorName, Func<Double, Double> operation);  
+public void AddOperator(string operatorName, Func<double, double> operation);  
 ```  
 **Parameters**  
   
 `operatorName` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The operator's string representation.  
   
-`operation` [Func<Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): The operation to execute for this operator.  
+`operation` [Func<double, double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): The operation to execute for this operator.  
   
 ### CreateOperation(String)  
   
 Creates an operation that can be evaluated later.  
   
 ```csharp  
-public virtual OperationInfo CreateOperation(string expression);  
+public OperationInfo CreateOperation(string expression);  
 ```  
 **Parameters**  
   
@@ -87,10 +87,10 @@ public virtual OperationInfo CreateOperation(string expression);
   
 ### Evaluate(String)  
   
-Evaluates a math expression which can contain variables and returns a double. 
+Evaluates a math expression that can contain variables and returns a double. 
   
 ```csharp  
-public virtual double Evaluate(string expression);  
+public double Evaluate(string expression);  
 ```  
 **Parameters**  
   
@@ -105,7 +105,7 @@ public virtual double Evaluate(string expression);
 Evaluates a cached mathematical expression.  
   
 ```csharp  
-public virtual double Evaluate(OperationInfo operation);  
+public double Evaluate(OperationInfo operation);  
 ```  
 **Parameters**  
   
