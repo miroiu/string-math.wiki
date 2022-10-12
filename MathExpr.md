@@ -1,323 +1,101 @@
-# MathExpr Class
+# MathExprExtensions Class
 
 **Namespace:** StringMath
 
 **Assembly:** StringMath
 
-**Inheritance:** [Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object) → [MathExpr](MathExpr)
+**Inheritance:** [Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object) → [MathExprExtensions](MathExprExtensions)
 
-**References:** [IMathContext](IMathContext), [MathExprExtensions](MathExprExtensions), [Precedence](Precedence)
+**References:** [MathExpr](MathExpr), [IMathContext](IMathContext)
 
-A mathematical expression.
-
-```csharp
-public class MathExpr
-```
-
-## Constructors
-
-### MathExpr(String)
-
-Constructs a [MathExpr](MathExpr) from a string.
+Extensions for [MathExpr](MathExpr).
 
 ```csharp
-public MathExpr(string text);
+public static class MathExprExtensions
 ```
-
-**Parameters**
-
-`text` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The math expression.
-
-### MathExpr(String, IMathContext)
-
-Constructs a [MathExpr](MathExpr) from an expression tree.
-
-```csharp
-public MathExpr(string text, IMathContext context);
-```
-
-**Parameters**
-
-`text` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-`context` [IMathContext](IMathContext): The [IMathContext](IMathContext) in which this expression is evaluated.
-
-## Properties
-
-### Context
-
-The [IMathContext](IMathContext) in which this expression is evaluated.
-
-```csharp
-public IMathContext Context { get; set; }
-```
-
-**Property Value**
-
-[IMathContext](IMathContext)
-
-### Item
-
-```csharp
-public double Item { get; set; }
-```
-
-**Property Value**
-
-[Double](https://docs.microsoft.com/en-us/dotnet/api/System.Double)
-
-### LocalVariables
-
-A collection of variable names excluding globals from [MathExpr.Variables](MathExpr#variables).
-
-```csharp
-public IReadOnlyCollection<String> LocalVariables { get; set; }
-```
-
-**Property Value**
-
-[IReadOnlyCollection<String>](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IReadOnlyCollection)
-
-### Result
-
-The result of the expression.
-
-```csharp
-public double Result { get; set; }
-```
-
-**Property Value**
-
-[Double](https://docs.microsoft.com/en-us/dotnet/api/System.Double)
-
-### Text
-
-Creates a string representation of the current expression.
-
-```csharp
-public string Text { get; set; }
-```
-
-**Property Value**
-
-[String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-### Variables
-
-A collection of variable names including globals extracted from the [MathExpr.Text](MathExpr#text).
-
-```csharp
-public IReadOnlyCollection<String> Variables { get; set; }
-```
-
-**Property Value**
-
-[IReadOnlyCollection<String>](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IReadOnlyCollection)
 
 ## Methods
 
-### AddOperator(String, Func<Double, Double, Double>, Precedence?)
+### Eval(String)
 
-Add a new unary operator or overwrite an existing operator implementation. [Precedence](Precedence) is always [Precedence.Prefix](Precedence#prefix).
+Evaluates a math expression from a string in a given context.
 
 ```csharp
-public static void AddOperator(string name, Func<Double, Double, Double> operation, Precedence? precedence = null);
+public static double Eval(string value);
 ```
 
 **Parameters**
 
-`name` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The operator's string representation.
-
-`operation` [Func<Double, Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): The operation to execute for this operator.
-
-`precedence` [Precedence?](https://docs.microsoft.com/en-us/dotnet/api/System.Nullable)
-
-### AddOperator(String, Func<Double, Double>)
-
-```csharp
-public static void AddOperator(string name, Func<Double, Double> operation);
-```
-
-**Parameters**
-
-`name` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-`operation` [Func<Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func)
-
-### AddVariable(String, Double)
-
-```csharp
-public static void AddVariable(string name, double value);
-```
-
-**Parameters**
-
-`name` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-`value` [Double](https://docs.microsoft.com/en-us/dotnet/api/System.Double)
-
-### Compile()
-
-Compiles a [MathExpr](MathExpr) into a delegate.
-
-```csharp
-public Func<Double> Compile();
-```
+`value` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The math expression.
 
 **Returns**
 
-[Func<Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): A type safe delegate.
+[Double](https://docs.microsoft.com/en-us/dotnet/api/System.Double): The result as a double.
 
-### Compile(String)
+### Eval(String, IMathContext)
 
 ```csharp
-public Func<Double, Double> Compile(string var);
+public static double Eval(string value, IMathContext context);
 ```
 
 **Parameters**
 
-`var` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
+`value` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
+
+`context` [IMathContext](IMathContext)
 
 **Returns**
 
-[Func<Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func)
+[Double](https://docs.microsoft.com/en-us/dotnet/api/System.Double)
 
-### Compile(String, String)
+### Substitute(String, String, Double)
+
+Converts a string to a [MathExpr](MathExpr) and substitutes the given variable.
 
 ```csharp
-public Func<Double, Double, Double> Compile(string var1, string var2);
+public static MathExpr Substitute(string expr, string var, double val);
 ```
 
 **Parameters**
 
-`var1` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
+`expr` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The math expression.
 
-`var2` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
+`var` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The variable's name.
+
+`val` [Double](https://docs.microsoft.com/en-us/dotnet/api/System.Double): The variable's value.
 
 **Returns**
 
-[Func<Double, Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func)
+[MathExpr](MathExpr): A [MathExpr](MathExpr).
 
-### Compile(String, String, String)
+### ToMathExpr(String)
+
+Converts a string expression to a [MathExpr](MathExpr).
 
 ```csharp
-public Func<Double, Double, Double, Double> Compile(string var1, string var2, string var3);
+public static MathExpr ToMathExpr(string expr);
 ```
 
 **Parameters**
 
-`var1` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-`var2` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-`var3` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
+`expr` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The string to convert.
 
 **Returns**
 
-[Func<Double, Double, Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func)
+[MathExpr](MathExpr): A [MathExpr](MathExpr).
 
-### Compile(String, String, String, String)
+### ToMathExpr(String, IMathContext)
 
 ```csharp
-public Func<Double, Double, Double, Double, Double> Compile(string var1, string var2, string var3, string var4);
+public static MathExpr ToMathExpr(string expr, IMathContext context);
 ```
 
 **Parameters**
 
-`var1` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
+`expr` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
 
-`var2` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-`var3` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-`var4` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-**Returns**
-
-[Func<Double, Double, Double, Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func)
-
-### Compile(String, String, String, String, String)
-
-```csharp
-public Func<Double, Double, Double, Double, Double, Double> Compile(string var1, string var2, string var3, string var4, string var5);
-```
-
-**Parameters**
-
-`var1` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-`var2` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-`var3` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-`var4` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-`var5` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-**Returns**
-
-[Func<Double, Double, Double, Double, Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func)
-
-### SetOperator(String, Func<Double, Double, Double>, Precedence?)
-
-Add a new unary operator or overwrite an existing operator implementation. [Precedence](Precedence) is always [Precedence.Prefix](Precedence#prefix).
-
-```csharp
-public MathExpr SetOperator(string name, Func<Double, Double, Double> operation, Precedence? precedence = null);
-```
-
-**Parameters**
-
-`name` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The operator's string representation.
-
-`operation` [Func<Double, Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): The operation to execute for this operator.
-
-`precedence` [Precedence?](https://docs.microsoft.com/en-us/dotnet/api/System.Nullable)
-
-**Returns**
-
-[MathExpr](MathExpr): The current math expression.
-
-### SetOperator(String, Func<Double, Double>)
-
-```csharp
-public MathExpr SetOperator(string name, Func<Double, Double> operation);
-```
-
-**Parameters**
-
-`name` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
-
-`operation` [Func<Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func)
+`context` [IMathContext](IMathContext)
 
 **Returns**
 
 [MathExpr](MathExpr)
-
-### Substitute(String, Double)
-
-Substitutes the variable with the given value.
-
-```csharp
-public MathExpr Substitute(string name, double value);
-```
-
-**Parameters**
-
-`name` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The name of the variable.
-
-`value` [Double](https://docs.microsoft.com/en-us/dotnet/api/System.Double): The new value.
-
-**Returns**
-
-[MathExpr](MathExpr)
-
-### ToString()
-
-```csharp
-public override string ToString();
-```
-
-**Returns**
-
-[String](https://docs.microsoft.com/en-us/dotnet/api/System.String)
