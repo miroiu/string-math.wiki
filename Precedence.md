@@ -32,7 +32,7 @@ public static Precedence Addition;
 
 ### Logarithmic
 
-Logarithmic precedence (3).
+Logarithmic precedence (16).
 
 ```csharp
 public static Precedence Logarithmic;
@@ -44,7 +44,7 @@ public static Precedence Logarithmic;
 
 ### Multiplication
 
-Multiplication precedence (1).
+Multiplication precedence (4).
 
 ```csharp
 public static Precedence Multiplication;
@@ -68,7 +68,7 @@ public static Precedence None;
 
 ### Power
 
-Power precedence (2).
+Power precedence (8).
 
 ```csharp
 public static Precedence Power;
@@ -92,7 +92,7 @@ public static Precedence Prefix;
 
 ### UserDefined
 
-User defined precedence (4).
+User defined precedence (32).
 
 ```csharp
 public static Precedence UserDefined;
