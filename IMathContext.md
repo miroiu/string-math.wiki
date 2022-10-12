@@ -6,13 +6,30 @@
   
 **Inheritance:** [IMathContext](IMathContext)  
   
-**References:** [Calculator](Calculator), [Precedence](Precedence)  
+**Derived:** [MathContext](MathContext)  
   
-Contract for a math context.  
+**References:** [MathContext](MathContext), [MathExpr](MathExpr), [MathExprExtensions](MathExprExtensions), [Precedence](Precedence)  
+  
+Contract for math context.  
   
 ```csharp  
-public interface IMathContext  
+public abstract interface IMathContext  
 ```  
+
+## Properties  
+  
+### Parent  
+  
+The parent math context to inherit operators from.  
+  
+```csharp  
+public virtual IMathContext Parent { get; set; }  
+```  
+
+**Property Value**  
+  
+[IMathContext](IMathContext)  
+  
 ## Methods  
   
 ### EvaluateBinary(String, Double, Double)  
@@ -20,8 +37,9 @@ public interface IMathContext
 Evaluates a binary operation.  
   
 ```csharp  
-double EvaluateBinary(string op, double a, double b);  
+public virtual double EvaluateBinary(string op, double a, double b);  
 ```  
+
 **Parameters**  
   
 `op` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The operator.  
@@ -36,11 +54,12 @@ double EvaluateBinary(string op, double a, double b);
   
 ### EvaluateUnary(String, Double)  
   
-Evaluates a unary operation.  
+Evaluates an unary operation.  
   
 ```csharp  
-double EvaluateUnary(string op, double a);  
+public virtual double EvaluateUnary(string op, double a);  
 ```  
+
 **Parameters**  
   
 `op` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The operator.  
@@ -56,8 +75,9 @@ double EvaluateUnary(string op, double a);
 Returns the precedence of a binary operator. Unary operators have [Precedence.Prefix](Precedence#prefix) precedence.  
   
 ```csharp  
-Precedence GetBinaryPrecedence(string operatorName);  
+public virtual Precedence GetBinaryPrecedence(string operatorName);  
 ```  
+
 **Parameters**  
   
 `operatorName` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The operator.  
@@ -71,8 +91,9 @@ Precedence GetBinaryPrecedence(string operatorName);
 Tells whether an operator is binary.  
   
 ```csharp  
-bool IsBinary(string operatorName);  
+public virtual bool IsBinary(string operatorName);  
 ```  
+
 **Parameters**  
   
 `operatorName` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The operator.  
@@ -86,8 +107,9 @@ bool IsBinary(string operatorName);
 Tells whether an operator is unary.  
   
 ```csharp  
-bool IsUnary(string operatorName);  
+public virtual bool IsUnary(string operatorName);  
 ```  
+
 **Parameters**  
   
 `operatorName` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The operator.  
@@ -97,30 +119,28 @@ bool IsUnary(string operatorName);
 [Boolean](https://docs.microsoft.com/en-us/dotnet/api/System.Boolean): True if the operator is unary, false if it does not exist or it is binary.  
   
 ### RegisterBinary(String, Func<Double, Double, Double>, Precedence?)  
- 
-Registers a binary operator implementation.
-
+  
 ```csharp  
-void RegisterBinary(string operatorName, Func<double, double, double> operation, Precedence? precedence = null);  
+public virtual void RegisterBinary(string operatorName, Func<Double, Double, Double> operation, Precedence? precedence = null);  
 ```  
+
 **Parameters**  
   
-`operatorName` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The name of the operator.  
+`operatorName` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)  
   
-`operation` [Func<Double, Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): The implementation of the operator.  
+`operation` [Func<Double, Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func)  
   
-`precedence` [Precedence](Precedence): The precedence of the operator.  
+`precedence` [Precedence?](https://docs.microsoft.com/en-us/dotnet/api/System.Nullable)  
   
 ### RegisterUnary(String, Func<Double, Double>)  
   
-Registers a unary operator implementation. Precedence is [Precedence.Prefix](Precedence#prefix).
-
 ```csharp  
-void RegisterUnary(string operatorName, Func<double, double> operation);  
+public virtual void RegisterUnary(string operatorName, Func<Double, Double> operation);  
 ```  
+
 **Parameters**  
   
-`operatorName` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String): The name of the operator.  
+`operatorName` [String](https://docs.microsoft.com/en-us/dotnet/api/System.String)  
   
-`operation` [Func<Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func): The implementation of the operator.  
+`operation` [Func<Double, Double>](https://docs.microsoft.com/en-us/dotnet/api/System.Func)  
   
