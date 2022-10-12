@@ -1,12 +1,9 @@
 Table of contents
 
-* [ICalculator](ICalculator)
-* [Calculator](Calculator)
+* [MathExpr](MathExpr)
+* [MathExprExtensions](MathExprExtensions)
 * [IMathContext](IMathContext)
-* [IVariablesCollection](IVariablesCollection)
-* [VariablesCollection](VariablesCollection)
-* [OperationInfo](OperationInfo)
+* [MathContext](MathContext)
 * [Precedence](Precedence)
-* [LangException](LangException)
+* [MathException](MathException)
 * [ErrorCode](ErrorCode)
-* [SMath](SMath)
